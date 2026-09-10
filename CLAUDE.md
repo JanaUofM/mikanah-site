@@ -33,9 +33,11 @@ mikanah-site/          ← repo root
       brandon-june-opening.jpg  ← Brandon June 2026 — opening/amphitheatre
       brandon-june-tipi.jpg     ← Brandon June 2026 — tipi teaching
       brandon-june-drum.jpg     ← Brandon June 2026 — drum teaching
-      winnipeg-sept-drumcircle-group.png ← Winnipeg Sept 2026 — group drum circle (has Boldness logo baked into image)
-      winnipeg-sept-drums-closeup.png    ← Winnipeg Sept 2026 — hand drums close-up
-      winnipeg-sept-circle-wide.png      ← Winnipeg Sept 2026 — wide shot of the gathering circle
+      winnipeg-sept-drumcircle-group.png     ← Winnipeg Sept 2026 — group drum circle (has Boldness logo baked into image; carousel uses the blur-backdrop treatment)
+      winnipeg-sept-drums-closeup.png        ← Winnipeg Sept 2026 — hand drums close-up (updates.html only, not in carousel)
+      winnipeg-sept-circle-wide.png          ← Winnipeg Sept 2026 — wide shot, unused (portrait crop was too tall for the carousel)
+      winnipeg-sept-medicinewheel-circle.jpg ← Winnipeg Sept 2026 — cropped from Boldness's 2-photo slide, medicine wheel drum circle
+      winnipeg-sept-firepit-circle.jpg       ← Winnipeg Sept 2026 — cropped from Boldness's 2-photo slide, fire pit drum circle
       carousel-winnipeg.jpg     ← UNUSED — old placeholder, not referenced in index.html
       carousel-assiniboine.jpg  ← UNUSED — old placeholder, not referenced in index.html
       carousel-selkirk.jpg      ← UNUSED — old placeholder, not referenced in index.html
@@ -134,13 +136,15 @@ Both forms email submissions to `jslaght@chrim.ca`. Configured in Netlify dashbo
 11. Footer
 
 ### Carousel Slides (index.html)
-- Slide 1: brandon-event-1.png — Brandon Feb 2026 (with caption)
+- Slide 1: brandon-event-1.png — Brandon Feb 2026 (collage of ~16 photos; uses the blur-backdrop treatment, not cover-cropped)
 - Slide 2: brandon-june-opening.jpg — Brandon June 2026 (with caption)
 - Slide 3: brandon-june-tipi.jpg — Brandon June 2026 (with caption)
 - Slide 4: brandon-june-drum.jpg — Brandon June 2026 (with caption)
-- Slide 5: winnipeg-sept-drumcircle-group.png — Winnipeg Sept 2026 (with caption)
-- Slide 6: winnipeg-sept-drums-closeup.png — Winnipeg Sept 2026 (with caption)
-- Slide 7: winnipeg-sept-circle-wide.png — Winnipeg Sept 2026 (with caption)
+- Slide 5: winnipeg-sept-drumcircle-group.png — Winnipeg Sept 2026 (portrait photo; uses the blur-backdrop treatment)
+- Slide 6: winnipeg-sept-medicinewheel-circle.jpg — Winnipeg Sept 2026 (with caption)
+- Slide 7: winnipeg-sept-firepit-circle.jpg — Winnipeg Sept 2026 (with caption)
+
+Two carousel image treatments exist in the CSS (see `.carousel-slide-img` vs `.carousel-slide-img-blur` + `.carousel-slide-img-contain`). The blur treatment is for photos where straight `cover` cropping would cut off people's heads (portrait-oriented photos, or the Brandon collage) — it shows the full photo uncropped over a blurred, darkened copy of itself as backdrop. Prefer the plain cover-cropped treatment when a suitable landscape-oriented photo is available; only fall back to blur when it isn't.
 
 ### Events (events.html)
 12 events total — 4 seasons × 3 cities. Organized chronologically:
