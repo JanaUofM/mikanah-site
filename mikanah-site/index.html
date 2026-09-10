@@ -175,6 +175,24 @@
       background-size: cover;
       background-position: center;
     }
+    /* Portrait photos (e.g. Winnipeg slides) would lose most of the frame - including
+       people's heads - if forced to cover: fill with a blurred backdrop instead and
+       show the full photo, uncropped, on top. */
+    .carousel-slide-img-blur {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      filter: blur(26px) brightness(0.55);
+      transform: scale(1.15);
+    }
+    .carousel-slide-img-contain {
+      position: absolute;
+      inset: 0;
+      background-size: contain;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
     .carousel-slide-overlay {
       position: absolute;
       inset: 0;
@@ -499,7 +517,8 @@
     <div class="carousel-track" id="carouselTrack">
 
       <div class="carousel-slide">
-        <div class="carousel-slide-img" style="background-image: url('images/brandon-event-1.png');"></div>
+        <div class="carousel-slide-img-blur" style="background-image: url('images/brandon-event-1.png');"></div>
+        <div class="carousel-slide-img-contain" style="background-image: url('images/brandon-event-1.png');"></div>
         <div class="carousel-slide-overlay"></div>
         <div class="carousel-caption">
           <div class="carousel-tag">Brandon · February 2026</div>
@@ -526,7 +545,7 @@
       </div>
 
       <div class="carousel-slide">
-        <div class="carousel-slide-img" style="background-image: url('images/brandon-june-drum.jpg'); background-position: center 55%;"></div>
+        <div class="carousel-slide-img" style="background-image: url('images/brandon-june-drum.jpg'); background-position: center 40%;"></div>
         <div class="carousel-slide-overlay"></div>
         <div class="carousel-caption">
           <div class="carousel-tag">Brandon · June 2026</div>
@@ -535,7 +554,8 @@
       </div>
 
       <div class="carousel-slide">
-        <div class="carousel-slide-img" style="background-image: url('images/winnipeg-sept-drumcircle-group.png'); background-position: center 25%;"></div>
+        <div class="carousel-slide-img-blur" style="background-image: url('images/winnipeg-sept-drumcircle-group.png');"></div>
+        <div class="carousel-slide-img-contain" style="background-image: url('images/winnipeg-sept-drumcircle-group.png');"></div>
         <div class="carousel-slide-overlay"></div>
         <div class="carousel-caption">
           <div class="carousel-tag">Winnipeg · September 2026</div>
@@ -544,7 +564,8 @@
       </div>
 
       <div class="carousel-slide">
-        <div class="carousel-slide-img" style="background-image: url('images/winnipeg-sept-drums-closeup.png');"></div>
+        <div class="carousel-slide-img-blur" style="background-image: url('images/winnipeg-sept-drums-closeup.png');"></div>
+        <div class="carousel-slide-img-contain" style="background-image: url('images/winnipeg-sept-drums-closeup.png');"></div>
         <div class="carousel-slide-overlay"></div>
         <div class="carousel-caption">
           <div class="carousel-tag">Winnipeg · September 2026</div>
@@ -553,7 +574,8 @@
       </div>
 
       <div class="carousel-slide">
-        <div class="carousel-slide-img" style="background-image: url('images/winnipeg-sept-circle-wide.png');"></div>
+        <div class="carousel-slide-img-blur" style="background-image: url('images/winnipeg-sept-circle-wide.png');"></div>
+        <div class="carousel-slide-img-contain" style="background-image: url('images/winnipeg-sept-circle-wide.png');"></div>
         <div class="carousel-slide-overlay"></div>
         <div class="carousel-caption">
           <div class="carousel-tag">Winnipeg · September 2026</div>
