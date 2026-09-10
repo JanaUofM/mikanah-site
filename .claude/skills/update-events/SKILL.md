@@ -1,11 +1,13 @@
 ---
 name: update-events
-description: Rotate mikanah-site/events.html - remove gathering seasons that have fully passed, reorder the remaining sections chronologically, and roll the next year's season(s) onto the bottom so exactly 4 season sections (12 cards) stay live. Use when a season has ended or when checking events.html for staleness.
+description: Rotate mikanah-site/events.html - remove gathering seasons that have fully passed, reorder the remaining sections chronologically, and roll the next year's season(s) onto the bottom so exactly 4 season sections stay live. Use when a season has ended or when checking events.html for staleness.
 ---
 
 # Update Events
 
-`events.html` always shows exactly 4 season sections (Winter, Spring, Summer, Fall - whichever 4 are next in the rolling calendar), 3 city cards each (Winnipeg, Brandon, Selkirk) = 12 cards total. This skill keeps that window current.
+`events.html` always shows exactly 4 season sections (Winter, Spring, Summer, Fall - whichever 4 are next in the rolling calendar). This skill keeps that window current.
+
+**City cards per section:** as of Sept 2026 this is 2 (Winnipeg, Brandon) - Selkirk is on hold pending partnership confirmation and is represented by a single info-box near the top of the page instead of per-season cards (see CLAUDE.md's Events section). Check the actual file for the current city count rather than assuming a fixed number; it may go back to 3 once Selkirk resumes.
 
 ## 1. Read the current state
 
@@ -15,7 +17,7 @@ Open `mikanah-site/events.html`. Each season section looks like:
 <h2>{Season} — {Month} {Year}</h2>
 <div class="events-grid">
   <div class="event-card" data-city="..." data-season="...">...<span class="event-date">{Month} {Year} · {date text}</span>...</div>
-  ... (3 cards: winnipeg, brandon, selkirk)
+  ... (one card per active city)
 </div>
 ```
 
@@ -33,7 +35,7 @@ For each section, check its `event-date` text:
 
 - Delete every section that has fully passed.
 - Keep the remaining sections in chronological order, earliest first.
-- Add new season section(s) at the bottom, continuing the Spring→Summer→Fall→Winter cycle into the next year(s), until exactly 4 season sections (12 cards) remain.
+- Add new season section(s) at the bottom, continuing the Spring→Summer→Fall→Winter cycle into the next year(s), until exactly 4 season sections remain.
 - For each new section, reuse the same h3 title and body copy per city/season as the last time that city+season combination appeared (find it in git history if it's no longer in the file - `git log -p -- mikanah-site/events.html`). Only the year in the `<h2>` and in each `event-date` span changes. Keep "Date TBD" unless the user gives you a real date.
 - If the info-box or hero copy hardcodes a specific year (e.g. "All 2026 gatherings..."), consider whether it should stay generic instead now that the page spans multiple years.
 

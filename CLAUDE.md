@@ -147,8 +147,9 @@ Both forms email submissions to `jslaght@chrim.ca`. Configured in Netlify dashbo
 Two carousel image treatments exist in the CSS (see `.carousel-slide-img` vs `.carousel-slide-img-blur` + `.carousel-slide-img-contain`). The blur treatment is for photos where straight `cover` cropping would cut off people's heads (portrait-oriented photos, or the Brandon collage) — it shows the full photo uncropped over a blurred, darkened copy of itself as backdrop. Prefer the plain cover-cropped treatment when a suitable landscape-oriented photo is available; only fall back to blur when it isn't.
 
 ### Events (events.html)
-12 events total — 4 seasons × 3 cities. Organized chronologically:
-Spring → Summer → Fall → Winter. Each with city/season filter tags and a "Get Notified" modal.
+Rolling 4-season window (see the `update-events` skill), 2 cities per section — Winnipeg and Brandon. Each with city/season filter tags and a "Get Notified" modal.
+
+**Selkirk is on hold** (as of Sept 2026) — partnership still being confirmed. Represented as a single "Selkirk gatherings coming soon" info-box near the top of the page instead of per-season event cards, and the Selkirk filter button is removed from the filter bar. When the Selkirk partnership is confirmed, remove that info-box and add Selkirk event cards back into each season section (see git history before Sept 2026 for the card markup pattern).
 
 ### Team Page (team.html) — Section Order
 1. Principal Investigators (Jon McGavock, Jaimy Fischer)
