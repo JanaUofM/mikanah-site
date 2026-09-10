@@ -33,9 +33,12 @@ mikanah-site/          ← repo root
       brandon-june-opening.jpg  ← Brandon June 2026 — opening/amphitheatre
       brandon-june-tipi.jpg     ← Brandon June 2026 — tipi teaching
       brandon-june-drum.jpg     ← Brandon June 2026 — drum teaching
-      carousel-winnipeg.jpg     ← PLACEHOLDER — replace with real Winnipeg photo
-      carousel-assiniboine.jpg  ← PLACEHOLDER — replace with real event photo
-      carousel-selkirk.jpg      ← PLACEHOLDER — replace with real Selkirk photo
+      winnipeg-sept-drumcircle-group.png ← Winnipeg Sept 2026 — group drum circle (has Boldness logo baked into image)
+      winnipeg-sept-drums-closeup.png    ← Winnipeg Sept 2026 — hand drums close-up
+      winnipeg-sept-circle-wide.png      ← Winnipeg Sept 2026 — wide shot of the gathering circle
+      carousel-winnipeg.jpg     ← UNUSED — old placeholder, not referenced in index.html
+      carousel-assiniboine.jpg  ← UNUSED — old placeholder, not referenced in index.html
+      carousel-selkirk.jpg      ← UNUSED — old placeholder, not referenced in index.html
 ```
 
 **IMPORTANT:** Files live at `mikanah-site/mikanah-site/` — the repo has a nested folder. Netlify base directory is set to `mikanah-site`.
@@ -122,7 +125,7 @@ Both forms email submissions to `jslaght@chrim.ca`. Configured in Netlify dashbo
 2. Hero — map background (Red River Settlement map), logo, tagline, CTAs
 3. Map markers strip — Winnipeg / Brandon / Selkirk (city names only, no subtitle text)
 4. Métis sash — real textile photo at 65px height, 0.55 opacity
-5. Carousel — 5 slides auto-advancing every 4.5s
+5. Carousel — 7 slides auto-advancing every 4.5s
 6. Mission section — split grid (text left, dark panel with stats right)
 7. Four seasons strip
 8. About the project
@@ -132,10 +135,12 @@ Both forms email submissions to `jslaght@chrim.ca`. Configured in Netlify dashbo
 
 ### Carousel Slides (index.html)
 - Slide 1: brandon-event-1.png — Brandon Feb 2026 (with caption)
-- Slide 2: brandon-event-2.png — Brandon Feb 2026 (with caption)
-- Slide 3: brandon-june-opening.jpg — Brandon June 2026 (with caption)
-- Slide 4: brandon-june-tipi.jpg — Brandon June 2026 (with caption)
-- Slide 5: brandon-june-drum.jpg — Brandon June 2026 (with caption)
+- Slide 2: brandon-june-opening.jpg — Brandon June 2026 (with caption)
+- Slide 3: brandon-june-tipi.jpg — Brandon June 2026 (with caption)
+- Slide 4: brandon-june-drum.jpg — Brandon June 2026 (with caption)
+- Slide 5: winnipeg-sept-drumcircle-group.png — Winnipeg Sept 2026 (with caption)
+- Slide 6: winnipeg-sept-drums-closeup.png — Winnipeg Sept 2026 (with caption)
+- Slide 7: winnipeg-sept-circle-wide.png — Winnipeg Sept 2026 (with caption)
 
 ### Events (events.html)
 12 events total — 4 seasons × 3 cities. Organized chronologically:
@@ -155,18 +160,18 @@ Blog-style. Most recent post is `class="post-card featured"`. When adding a new 
 ## Known Issues — Do Not Attempt to Fix
 
 - **Map graininess:** The hero map (map-bg.jpg) is somewhat soft. This is a source image limitation. Further processing makes it worse. Accept as-is.
-- **Map markers visibility:** All 3 markers are visible on most screen widths but the crop is imperfect. Accept as-is.
 
 ---
 
 ## Outstanding To-Do
 
-- [ ] Replace placeholder carousel images with real Winnipeg and Selkirk event photos
-- [ ] Add Winnipeg Summer Solstice event recap to updates.html
+- [ ] Replace remaining placeholder-era gaps with real Selkirk event photos (Winnipeg photos added Sept 2026)
+- [x] Add Winnipeg Summer Solstice event recap to updates.html — done (July 6 and Sept 2, 2026 Winnipeg gatherings added)
 - [ ] Add team member photos to team.html when available
 - [ ] Confirm and update event dates on events.html as they are scheduled
 - [ ] Add Selkirk community partner team members when confirmed
 - [ ] Add talking circle / findings posts to updates.html as research progresses
+- [ ] The Brandon Spring Event post in updates.html has a stray "Featured" tag pill even though its card isn't the featured one — likely leftover from before it was demoted. Cosmetic only.
 
 ---
 
