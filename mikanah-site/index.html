@@ -424,7 +424,18 @@
       color: var(--brown-light);
       margin-top: 6px;
       max-width: 500px;
+      line-height: 1.6;
     }
+    .cta-poster-link { display: block; flex-shrink: 0; }
+    .cta-poster-thumb {
+      height: 160px;
+      width: auto;
+      border-radius: 4px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.35);
+      display: block;
+      transition: transform 0.2s;
+    }
+    .cta-poster-link:hover .cta-poster-thumb { transform: scale(1.03); }
 
     /* ---- RESPONSIVE ---- */
     @media (max-width: 900px) {
@@ -657,12 +668,19 @@
     </div>
   </section>
 
-  <!-- CTA BAND -->
+  <!-- CTA BAND — "Our Next Gathering" spot. Update the blurb, date, and poster image
+       below whenever there's a newly confirmed gathering; revert to the generic
+       "stay informed" copy when nothing is confirmed. Current poster
+       (images/brandon-oct3-poster.jpg) is for the Oct 3, 2026 Brandon gathering —
+       remove or swap it out once that event has passed. -->
   <section class="cta-band">
     <div>
-      <h2>Gatherings begin in 2026</h2>
-      <p>Stay informed about upcoming events in Winnipeg, Brandon, and Selkirk — or get in touch with the research team.</p>
+      <h2>Our Next Gathering</h2>
+      <p><strong>Water Teachings Gathering — Brandon</strong><br>October 3, 2026 · 10:30am–4pm · Riverbank Discovery Centre<br>Voyageur boat rides, bannock on a stick, and water teachings. All ages, genders, and backgrounds welcome.</p>
     </div>
+    <a href="images/brandon-oct3-poster.jpg" target="_blank" rel="noopener" class="cta-poster-link">
+      <img src="images/brandon-oct3-poster.jpg" alt="Poster for the Water Teachings Gathering in Brandon, October 3, 2026" class="cta-poster-thumb">
+    </a>
     <div style="display:flex; gap:12px; flex-wrap:wrap;">
       <a href="events.html" class="btn-primary">See All Events</a>
       <a href="contact.html" class="btn-outline">Contact Us</a>

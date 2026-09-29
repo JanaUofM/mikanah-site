@@ -18,7 +18,7 @@ The site serves two purposes: public event information and research disseminatio
 mikanah-site/          ← repo root
   mikanah-site/        ← base directory (Netlify deploys from here)
     index.html         ← Homepage
-    events.html        ← 12 annual events with filters + notify modal
+    events.html        ← 12 annual events with filters
     team.html          ← Research team (4 sections)
     updates.html       ← Blog-style updates and event recaps
     contact.html       ← Contact form
@@ -108,15 +108,16 @@ A 5px strip (white / gold / red / black) sits below every nav bar on every page.
 
 ## Netlify Forms
 
-Two forms are active — **do not remove the hidden detection divs**:
+One form is active — **do not remove the hidden detection div**:
 
 ```html
 <!-- Required for Netlify form detection -->
 <form name="contact" data-netlify="true" hidden>...</form>
-<form name="event-notify" data-netlify="true" hidden>...</form>
 ```
 
-Both forms email submissions to `jslaght@chrim.ca`. Configured in Netlify dashboard → Forms → Notifications.
+Submissions email to `jslaght@chrim.ca`. Configured in Netlify dashboard → Forms → Notifications.
+
+(The "Get Notified" event-notify form/modal on events.html was removed Sept 2026 — the site owner didn't want it. Don't re-add it.)
 
 ---
 
@@ -147,9 +148,13 @@ Both forms email submissions to `jslaght@chrim.ca`. Configured in Netlify dashbo
 Two carousel image treatments exist in the CSS (see `.carousel-slide-img` vs `.carousel-slide-img-blur` + `.carousel-slide-img-contain`). The blur treatment is for photos where straight `cover` cropping would cut off people's heads (portrait-oriented photos, or the Brandon collage) — it shows the full photo uncropped over a blurred, darkened copy of itself as backdrop. Prefer the plain cover-cropped treatment when a suitable landscape-oriented photo is available; only fall back to blur when it isn't.
 
 ### Events (events.html)
-Rolling 4-season window (see the `update-events` skill), 2 cities per section — Winnipeg and Brandon. Each with city/season filter tags and a "Get Notified" modal.
+Rolling 4-season window (see the `update-events` skill), 2 cities per section — Winnipeg and Brandon. Each with city/season filter tags. No "Get Notified" / email-capture feature — removed Sept 2026, the site owner didn't want it. Don't re-add it.
 
-**Selkirk is on hold** (as of Sept 2026) — partnership still being confirmed. Represented as a single "Selkirk gatherings coming soon" info-box near the top of the page instead of per-season event cards, and the Selkirk filter button is removed from the filter bar. When the Selkirk partnership is confirmed, remove that info-box and add Selkirk event cards back into each season section (see git history before Sept 2026 for the card markup pattern).
+The info boxes ("Dates to be confirmed" and "Selkirk gatherings coming soon") sit **below** the event grids, not above — moved there Sept 2026.
+
+A confirmed upcoming event's card can get the "coming soon" highlight treatment (`.event-card-soon` + `.tag-soon`, gold outline/badge) and a "View Poster →" link in place of the (now-removed) notify button, if a poster exists. See the Brandon Oct 3, 2026 card for the pattern. Move that city's card to the front of its season section when this applies.
+
+**Selkirk is on hold** (as of Sept 2026) — partnership still being confirmed. Represented as a single "Selkirk gatherings coming soon" info-box instead of per-season event cards, and the Selkirk filter button is removed from the filter bar. When the Selkirk partnership is confirmed, remove that info-box and add Selkirk event cards back into each season section (see git history before Sept 2026 for the card markup pattern).
 
 ### Team Page (team.html) — Section Order
 1. Principal Investigators (Jon McGavock, Jaimy Fischer)
@@ -177,6 +182,7 @@ Blog-style. Most recent post is `class="post-card featured"`. When adding a new 
 - [ ] Add Selkirk community partner team members when confirmed
 - [ ] Add talking circle / findings posts to updates.html as research progresses
 - [ ] The Brandon Spring Event post in updates.html has a stray "Featured" tag pill even though its card isn't the featured one — likely leftover from before it was demoted. Cosmetic only.
+- [ ] **Time-sensitive:** index.html's CTA band ("Our Next Gathering") currently features the Brandon Oct 3, 2026 poster (images/brandon-oct3-poster.jpg). Remove or swap it for whatever's next once that event has passed. Same for the "Coming Soon" highlight on that event's card in events.html.
 
 ---
 
