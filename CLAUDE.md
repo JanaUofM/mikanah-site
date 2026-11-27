@@ -182,7 +182,7 @@ Blog-style. Most recent post is `class="post-card featured"`. When adding a new 
 - [ ] Add Selkirk community partner team members when confirmed
 - [ ] Add talking circle / findings posts to updates.html as research progresses
 - [ ] The Brandon Spring Event post in updates.html has a stray "Featured" tag pill even though its card isn't the featured one — likely leftover from before it was demoted. Cosmetic only.
-- [ ] **Time-sensitive:** index.html's CTA band ("Our Next Gathering") currently features the Brandon Oct 3, 2026 poster (images/brandon-oct3-poster.jpg). Remove or swap it for whatever's next once that event has passed. Same for the "Coming Soon" highlight on that event's card in events.html.
+- [x] Removed the Brandon Oct 3, 2026 poster from the homepage CTA band and the "Coming Soon" highlight from its events.html card (Nov 2026). CTA band is back to generic "Join Us at a Gathering" copy until the next gathering is confirmed.
 
 ---
 
