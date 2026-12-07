@@ -17,6 +17,8 @@
     .form-field textarea { height: 120px; resize: vertical; }
     .form-field select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%238a6040' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; padding-right: 36px; }
     .form-success { display: none; background: #eaf3de; border: 1px solid #a0c870; border-radius: 4px; padding: 20px 24px; font-size: 14px; color: #2a5a10; line-height: 1.6; margin-top: 16px; }
+    .form-error { display: none; background: #fbeae6; border: 1px solid #d9998a; border-radius: 4px; padding: 20px 24px; font-size: 14px; color: #7a2a1a; line-height: 1.6; margin-top: 16px; }
+    .form-error a { color: #7a2a1a; font-weight: 700; }
     .contact-info-area { background: var(--brown-dark); padding: 56px 48px 64px; }
     .contact-info-area h2 { font-family: 'Playfair Display', serif; font-size: 26px; font-weight: 400; color: var(--cream); margin-bottom: 32px; }
     .info-item { margin-bottom: 28px; }
@@ -82,7 +84,8 @@
         </div>
         <div class="form-field"><label for="message">Message</label><textarea id="message" name="message" placeholder="Your message..." required></textarea></div>
         <button type="submit" class="btn-primary">Send Message</button>
-        <div class="form-success" id="form-success">Thank you for reaching out! A member of the Mikanah Gatherings team will be in touch with you soon.</div>
+        <div class="form-success" id="form-success" role="status">Thank you for reaching out! A member of the Mikanah Gatherings team will be in touch with you soon.</div>
+        <div class="form-error" id="form-error" role="alert">Sorry, your message did not send. Please try again, or call us at <a href="tel:2047893591">(204) 789-3591</a>.</div>
       </form>
     </div>
     <div class="contact-info-area">
@@ -113,7 +116,16 @@
   </footer>
 
   <script>
-    function handleSubmit(e){e.preventDefault();const btn=e.target.querySelector('button[type="submit"]');btn.textContent='Sending...';btn.disabled=true;const data=new FormData(e.target);fetch('/',{method:'POST',body:data}).then(()=>{btn.style.display='none';document.getElementById('form-success').style.display='block';}).catch(()=>{btn.style.display='none';document.getElementById('form-success').style.display='block';});}
+    function handleSubmit(e){
+      e.preventDefault();
+      const form=e.target, btn=form.querySelector('button[type="submit"]');
+      const ok=document.getElementById('form-success'), err=document.getElementById('form-error');
+      ok.style.display='none'; err.style.display='none';
+      btn.textContent='Sending...'; btn.disabled=true;
+      fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(form)).toString()})
+        .then(r=>{ if(!r.ok) throw new Error('HTTP '+r.status); btn.style.display='none'; ok.style.display='block'; })
+        .catch(()=>{ btn.textContent='Send Message'; btn.disabled=false; err.style.display='block'; });
+    }
   </script>
 </body>
 </html>

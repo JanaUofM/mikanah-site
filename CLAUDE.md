@@ -164,13 +164,17 @@ Rolling 4-season window (see the `update-events` skill), 2 cities per section �
 
 The "Dates to be confirmed" info box sits **below** the event grids, not above — moved there Sept 2026. Its copy deliberately doesn't promise notifications.
 
-A confirmed upcoming event's card can get the "coming soon" highlight treatment (`.event-card-soon` + `.tag-soon`, gold outline/badge) and a "View Poster →" link in place of the (now-removed) notify button, if a poster exists. The Brandon Oct 3, 2026 card used this pattern; see git history (Oct to Nov 2026) for the markup. Move that city's card to the front of its season section when this applies.
+**Layout (Dec 2026 redesign):** each season is a `.season-block`: a full-width colored banner (`.season-head` + `.head-spring/summer/fall/winter`, the four sacred-season colors, with the glyph and tagline from the homepage seasons strip) followed by a 2-column `.events-grid` (1 column on phones), all inside a centred 1120px `.events-inner`. Inside each card the date is shown right under the tags (CSS `order`), above the title. A card with a confirmed date gets an extra gold "Date confirmed" tag (`.tag-confirmed`) and goes first in its season. The filter buttons also hide a season banner when none of its cards match. When rolling the season window, copy this block structure for the new season.
+
+An older "coming soon" outline treatment (`.event-card-soon`) and a "View Poster" card link were used for the Oct 3, 2026 Brandon card and have been removed from the CSS; see git history (Oct to Nov 2026) if a poster treatment is wanted again.
 
 ### Team Page (team.html) — Section Order
 1. Principal Investigators (Jon McGavock, Jaimy Fischer)
 2. Knowledge Keepers & Cultural Advisors (Helen Settee, Brian Rice)
 3. Community Partners — Winnipeg subsection (Diane Roussin, Katherine Rempel, Aidan Roberts, Anders Swanson), Brandon subsection (Dean Hammond, Ingrid Gatin, Devyn McKay)
 4. Research Coordinator & Co-Investigators (Jana Apperley, Erin Millions, Mélanie Morris)
+
+**Layout (Dec 2026 redesign, matches the events page):** each section has a full-width colored banner (`.team-head` + `.head-gold/red/black/cream`) and its cards sit in a 2- or 3-column grid (`.team-grid.cols-2` / `.cols-3`; 1 column on phones) with an accent color (`.accent-*`) carried onto the card top border and initials circle. Pick `cols-2` for 2 or 4 people and `cols-3` for 3 so no card is left alone in a row. Content is centred in a 1120px column via the `--gutter` CSS variable.
 
 ### Updates (updates.html)
 Blog-style. Most recent post is `class="post-card featured"`. When adding a new post, change the previous featured post to `class="post-card"`. Posts are ordered newest first within `<main>`.

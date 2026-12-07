@@ -7,78 +7,83 @@
   <meta name="description" content="Meet the researchers, knowledge keepers, and community partners behind Mikanah Gatherings.">
   <link rel="stylesheet" href="style.css">
   <style>
+    /* Content is centred in a 1120px column; each full-width block pads itself to match. */
+    .team-intro, .team-section, .team-subsection, .team-grid { --gutter: max(48px, calc((100% - 1120px) / 2)); background: var(--cream); }
     .team-intro {
-      background: var(--cream);
-      padding: 40px 48px 0;
+      padding: 48px var(--gutter) 0;
     }
     .team-intro p {
       font-size: 15px;
       line-height: 1.85;
       color: var(--text-body);
       max-width: 720px;
-      padding-bottom: 40px;
-      border-bottom: 1px solid var(--border);
     }
     .team-section {
-      padding: 40px 48px 8px;
-      background: var(--cream);
+      padding: 44px var(--gutter) 0;
     }
-    .team-section h2 {
+    .team-head { padding: 20px 28px; border-radius: 4px; }
+    .team-head h2 {
       font-family: 'Playfair Display', serif;
-      font-size: 24px;
+      font-size: 26px;
       font-weight: 400;
-      color: var(--brown-dark);
-      margin-bottom: 20px;
+      line-height: 1.2;
+      margin: 0;
     }
+    .team-head p { font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 700; margin: 5px 0 0; opacity: 0.85; }
+    .head-gold { background: var(--gold); color: var(--near-black); }
+    .head-red { background: var(--red); color: var(--cream); }
+    .head-black { background: var(--near-black); color: var(--gold); }
+    .head-cream { background: var(--off-white); color: var(--brown-dark); border: 1px solid var(--border); border-left: 6px solid var(--brown-dark); }
     .team-subsection {
-      padding: 16px 48px 8px;
-      background: var(--cream);
+      padding: 28px var(--gutter) 0;
     }
     .team-subsection h3 {
       font-family: 'Playfair Display', serif;
-      font-size: 18px;
+      font-size: 20px;
       font-weight: 400;
       color: var(--brown-mid);
       font-style: italic;
       padding-bottom: 10px;
       border-bottom: 1px solid var(--border);
     }
-    .team-divider {
-      height: 1px;
-      background: var(--border);
-      margin: 8px 48px 0;
-    }
     .team-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-      gap: 20px;
-      padding: 16px 48px 32px;
-      background: var(--cream);
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+      padding: 20px var(--gutter) 8px;
+      --accent: var(--brown-dark);
+      --accent-text: var(--gold);
     }
+    .team-grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
+    .accent-gold { --accent: var(--gold); --accent-text: var(--near-black); }
+    .accent-red { --accent: var(--red); --accent-text: var(--cream); }
+    .accent-black { --accent: var(--near-black); --accent-text: var(--gold); }
+    .accent-cream { --accent: var(--brown-dark); --accent-text: var(--gold); }
     .team-card {
       background: #fff;
       border: 1px solid var(--border);
+      border-top: 5px solid var(--accent);
       border-radius: 4px;
-      padding: 28px 24px;
+      padding: 30px 28px;
       transition: box-shadow 0.2s;
     }
     .team-card:hover { box-shadow: 0 4px 16px rgba(61,31,10,0.08); }
     .team-avatar {
-      width: 56px;
-      height: 56px;
+      width: 60px;
+      height: 60px;
       border-radius: 50%;
-      background: var(--brown-dark);
+      background: var(--accent);
       display: flex;
       align-items: center;
       justify-content: center;
       font-family: 'Playfair Display', serif;
-      font-size: 18px;
-      color: var(--gold);
-      margin-bottom: 16px;
+      font-size: 19px;
+      color: var(--accent-text);
+      margin-bottom: 18px;
     }
     .team-card h3 {
       font-family: 'Playfair Display', serif;
-      font-size: 18px;
+      font-size: 21px;
       font-weight: 400;
       color: var(--brown-dark);
       margin-bottom: 4px;
@@ -92,7 +97,7 @@
       margin-bottom: 12px;
     }
     .team-card p {
-      font-size: 13px;
+      font-size: 14px;
       line-height: 1.75;
       color: var(--text-body);
     }
@@ -105,7 +110,7 @@
     }
     .contact-cta {
       background: var(--cream-mid);
-      padding: 48px;
+      padding: 48px max(48px, calc((100% - 1120px) / 2));
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -121,10 +126,15 @@
       margin-bottom: 8px;
     }
     .contact-cta p { font-size: 14px; color: var(--text-body); }
+    @media (max-width: 1000px) {
+      .team-grid.cols-3 { grid-template-columns: repeat(2, 1fr); }
+    }
     @media (max-width: 768px) {
-      .team-intro, .team-section, .team-subsection { padding-left: 20px; padding-right: 20px; }
-      .team-grid { grid-template-columns: 1fr; padding-left: 20px; padding-right: 20px; }
-      .team-divider { margin-left: 20px; margin-right: 20px; }
+      .team-intro, .team-section, .team-subsection, .team-grid { --gutter: 20px; }
+      .team-grid, .team-grid.cols-3 { grid-template-columns: 1fr; }
+      .team-head { padding: 16px 20px; }
+      .team-head h2 { font-size: 22px; }
+      .team-card { padding: 24px 22px; }
       .contact-cta { padding: 32px 20px; flex-direction: column; align-items: flex-start; }
     }
   </style>
@@ -162,10 +172,9 @@
 
   <!-- 1. PRINCIPAL INVESTIGATORS -->
   <section class="team-section">
-    <div class="section-label">Leadership</div>
-    <h2>Principal Investigators</h2>
+    <div class="team-head head-gold"><h2>Principal Investigators</h2><p>Leadership</p></div>
   </section>
-  <div class="team-grid">
+  <div class="team-grid cols-2 accent-gold">
     <div class="team-card">
       <div class="team-avatar">JM</div>
       <h3>Jon McGavock</h3>
@@ -183,12 +192,10 @@
   </div>
 
   <!-- 2. KNOWLEDGE KEEPERS -->
-  <div class="team-divider"></div>
   <section class="team-section">
-    <div class="section-label">Cultural Guidance</div>
-    <h2>Knowledge Keepers &amp; Cultural Advisors</h2>
+    <div class="team-head head-red"><h2>Knowledge Keepers &amp; Cultural Advisors</h2><p>Cultural Guidance</p></div>
   </section>
-  <div class="team-grid">
+  <div class="team-grid cols-2 accent-red">
     <div class="team-card">
       <div class="team-avatar">HS</div>
       <h3>Helen Settee</h3>
@@ -206,14 +213,12 @@
   </div>
 
   <!-- 3. COMMUNITY PARTNERS -->
-  <div class="team-divider"></div>
   <section class="team-section">
-    <div class="section-label">Community Partners</div>
-    <h2>Community Partners</h2>
+    <div class="team-head head-black"><h2>Community Partners</h2><p>Winnipeg &amp; Brandon</p></div>
   </section>
 
   <div class="team-subsection"><h3>Winnipeg</h3></div>
-  <div class="team-grid">
+  <div class="team-grid cols-2 accent-black">
     <div class="team-card">
       <div class="team-avatar">DR</div>
       <h3>Diane Roussin</h3>
@@ -245,7 +250,7 @@
   </div>
 
   <div class="team-subsection"><h3>Brandon</h3></div>
-  <div class="team-grid">
+  <div class="team-grid cols-3 accent-black">
     <div class="team-card">
       <div class="team-avatar">DH</div>
       <h3>Dean Hammond</h3>
@@ -270,12 +275,10 @@
   </div>
 
   <!-- 4. RESEARCH COORDINATOR & CO-INVESTIGATORS -->
-  <div class="team-divider"></div>
   <section class="team-section">
-    <div class="section-label">Research</div>
-    <h2>Research Coordinator &amp; Co-Investigators</h2>
+    <div class="team-head head-cream"><h2>Research Coordinator &amp; Co-Investigators</h2><p>Research</p></div>
   </section>
-  <div class="team-grid">
+  <div class="team-grid cols-3 accent-cream">
     <div class="team-card">
       <div class="team-avatar">JA</div>
       <h3>Jana Apperley</h3>

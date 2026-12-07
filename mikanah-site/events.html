@@ -11,10 +11,18 @@
     .filter-label { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-muted); font-weight: 700; margin-right: 4px; }
     .filter-btn { padding: 6px 16px; border-radius: 20px; font-size: 12px; font-family: 'Lato', sans-serif; border: 1px solid var(--brown-light); background: transparent; color: var(--brown-mid); cursor: pointer; transition: all 0.2s; font-weight: 700; }
     .filter-btn:hover, .filter-btn.active { background: var(--brown-dark); color: var(--cream); border-color: var(--brown-dark); }
-    .events-section { padding: 40px 48px 56px; background: var(--cream); }
-    .events-section h2 { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 400; color: var(--brown-dark); margin-bottom: 20px; padding-bottom: 12px; border-bottom: 1px solid var(--border); margin-top: 40px; }
-    .events-section h2:first-of-type { margin-top: 0; }
-    .events-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 20px; margin-bottom: 8px; }
+    .events-section { padding: 48px 48px 64px; background: var(--cream); }
+    .events-inner { max-width: 1120px; margin: 0 auto; }
+    .season-block { margin-bottom: 48px; }
+    .season-head { display: flex; align-items: center; gap: 18px; padding: 20px 28px; border-radius: 4px; margin-bottom: 20px; }
+    .season-glyph { font-size: 34px; line-height: 1; flex-shrink: 0; }
+    .season-head h2 { font-family: 'Playfair Display', serif; font-size: 26px; font-weight: 400; line-height: 1.2; margin: 0; }
+    .season-head p { font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 700; margin: 5px 0 0; opacity: 0.85; }
+    .head-winter { background: var(--off-white); color: var(--brown-dark); border: 1px solid var(--border); border-left: 6px solid var(--brown-dark); }
+    .head-spring { background: var(--gold); color: var(--near-black); }
+    .head-summer { background: var(--red); color: var(--cream); }
+    .head-fall { background: var(--near-black); color: var(--gold); }
+    .events-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
     .event-card { background: #fff; border: 1px solid var(--border); border-radius: 4px; overflow: hidden; transition: box-shadow 0.2s, transform 0.2s; }
     .event-card:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(61,31,10,0.10); }
     .event-card-top { height: 6px; }
@@ -22,28 +30,24 @@
     .top-spring { background: var(--gold); }
     .top-summer { background: var(--red); }
     .top-fall   { background: var(--near-black); }
-    .event-card-body { padding: 24px; }
-    .event-meta { display: flex; gap: 10px; align-items: center; margin-bottom: 14px; flex-wrap: wrap; }
+    .event-card-body { padding: 28px; display: flex; flex-direction: column; }
+    .event-meta { order: 1; display: flex; gap: 10px; align-items: center; margin-bottom: 16px; flex-wrap: wrap; }
     .season-tag { font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 700; padding: 4px 12px; border-radius: 12px; }
     .tag-winter { background: var(--off-white); color: var(--brown-dark); }
     .tag-spring { background: var(--gold); color: var(--near-black); }
     .tag-summer { background: var(--red); color: var(--cream); }
     .tag-fall   { background: var(--near-black); color: var(--cream); }
     .event-city { font-size: 11px; color: var(--text-muted); letter-spacing: 0.08em; text-transform: uppercase; font-weight: 700; }
-    .event-card h3 { font-family: 'Playfair Display', serif; font-size: 19px; font-weight: 400; color: var(--brown-dark); margin-bottom: 10px; line-height: 1.35; }
-    .event-card p { font-size: 14px; line-height: 1.75; color: var(--text-body); margin-bottom: 20px; }
-    .event-footer { display: flex; justify-content: space-between; align-items: center; padding-top: 16px; border-top: 1px solid var(--cream-mid); }
-    .event-date { font-size: 12px; color: var(--red); font-weight: 700; }
-    .event-link { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--brown-dark); text-decoration: none; font-weight: 700; cursor: pointer; background: none; border: none; }
-    .event-link:hover { color: var(--red); }
-    .event-links { display: flex; gap: 16px; align-items: center; }
-    .event-card-soon { border: 2px solid var(--gold); box-shadow: 0 0 0 4px rgba(232,168,48,0.16); }
-    .tag-soon { background: var(--gold); color: var(--near-black); }
+    .tag-confirmed { background: var(--gold); color: var(--near-black); }
+    .event-footer { order: 2; display: flex; align-items: center; padding-bottom: 14px; margin-bottom: 16px; border-bottom: 1px solid var(--cream-mid); }
+    .event-date { font-size: 15px; letter-spacing: 0.02em; color: var(--red); font-weight: 700; }
+    .event-card h3 { order: 3; font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 400; color: var(--brown-dark); margin-bottom: 10px; line-height: 1.3; }
+    .event-card p { order: 4; font-size: 14px; line-height: 1.75; color: var(--text-body); margin: 0; }
     .info-box { background: var(--cream-mid); border-left: 4px solid var(--gold); padding: 20px 24px; border-radius: 0 4px 4px 0; margin-bottom: 32px; }
     .info-box p { font-size: 14px; color: var(--text-body); line-height: 1.7; }
     .info-box strong { color: var(--brown-dark); }
     .no-events { padding: 40px; text-align: center; color: var(--text-muted); font-style: italic; font-size: 15px; display: none; }
-    @media (max-width: 768px) { .filter-bar { padding: 14px 20px; } .events-section { padding: 32px 20px 48px; } .events-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 768px) { .filter-bar { padding: 14px 20px; } .events-section { padding: 32px 20px 48px; } .events-grid { grid-template-columns: 1fr; } .season-block { margin-bottom: 36px; } .season-head { padding: 16px 20px; gap: 14px; } .season-head h2 { font-size: 22px; } .season-glyph { font-size: 28px; } .event-card-body { padding: 22px; } }
   </style>
 </head>
 <body>
@@ -82,34 +86,56 @@
   </div>
 
   <section class="events-section">
-    <h2>Winter Solstice — December 2026</h2>
-    <div class="events-grid">
-      <div class="event-card" data-city="winnipeg" data-season="winter"><div class="event-card-top top-winter"></div><div class="event-card-body"><div class="event-meta"><span class="season-tag tag-winter">Winter Solstice</span><span class="event-city">Winnipeg</span></div><h3>Winter Solstice Ceremony — Winnipeg</h3><p>A sacred gathering on the longest night — ceremony, full moon and star teachings, and community reflection in Winnipeg.</p><div class="event-footer"><span class="event-date">December 2026 · Date TBD</span></div></div></div>
-      <div class="event-card" data-city="brandon" data-season="winter"><div class="event-card-top top-winter"></div><div class="event-card-body"><div class="event-meta"><span class="season-tag tag-winter">Winter Solstice</span><span class="event-city">Brandon</span></div><h3>Winter Solstice Ceremony — Brandon</h3><p>Ceremony and reflection on the longest night — a sacred gathering for community members in the winter landscape of Brandon.</p><div class="event-footer"><span class="event-date">December 2026 · Date TBD</span></div></div></div>
+   <div class="events-inner">
+    <div class="season-block">
+    <div class="season-head head-spring">
+      <span class="season-glyph" aria-hidden="true">&#10022;</span>
+      <div><h2>Spring Equinox</h2><p>February–March 2027 · Teachings &amp; renewal on the land</p></div>
     </div>
-
-    <h2>Spring Equinox — February–March 2027</h2>
     <div class="events-grid">
-      <div class="event-card" data-city="brandon" data-season="spring"><div class="event-card-top top-spring"></div><div class="event-card-body"><div class="event-meta"><span class="season-tag tag-spring">Spring Equinox</span><span class="event-city">Brandon</span></div><h3>Spring Renewal Gathering — Brandon</h3><p>A community gathering to welcome spring with teachings, land-based activities, and connection for Indigenous families in the Brandon area.</p><div class="event-footer"><span class="event-date">February 12 and 13, 2027</span></div></div></div>
+      <div class="event-card" data-city="brandon" data-season="spring"><div class="event-card-top top-spring"></div><div class="event-card-body"><div class="event-meta"><span class="season-tag tag-spring">Spring Equinox</span><span class="season-tag tag-confirmed">Date confirmed</span><span class="event-city">Brandon</span></div><h3>Spring Renewal Gathering — Brandon</h3><p>A community gathering to welcome spring with teachings, land-based activities, and connection for Indigenous families in the Brandon area.</p><div class="event-footer"><span class="event-date">February 12 and 13, 2027</span></div></div></div>
       <div class="event-card" data-city="winnipeg" data-season="spring"><div class="event-card-top top-spring"></div><div class="event-card-body"><div class="event-meta"><span class="season-tag tag-spring">Spring Equinox</span><span class="event-city">Winnipeg</span></div><h3>Spring Renewal Gathering — Winnipeg</h3><p>A youth-led gathering to welcome spring with teachings, land-based activities, and connection for Indigenous families in Winnipeg.</p><div class="event-footer"><span class="event-date">March 2027 · Date TBD</span></div></div></div>
     </div>
+    </div>
 
-    <h2>Summer Solstice — June 2027</h2>
+    <div class="season-block">
+    <div class="season-head head-summer">
+      <span class="season-glyph" aria-hidden="true">&#9678;</span>
+      <div><h2>Summer Solstice</h2><p>June 2027 · Fire, story &amp; community gathering</p></div>
+    </div>
     <div class="events-grid">
       <div class="event-card" data-city="winnipeg" data-season="summer"><div class="event-card-top top-summer"></div><div class="event-card-body"><div class="event-meta"><span class="season-tag tag-summer">Summer Solstice</span><span class="event-city">Winnipeg</span></div><h3>Summer Solstice Fire Gathering — Winnipeg</h3><p>The longest day celebrated with fire, storytelling, drumming, and community connection in Winnipeg's urban green spaces.</p><div class="event-footer"><span class="event-date">June 2027 · Date TBD</span></div></div></div>
       <div class="event-card" data-city="brandon" data-season="summer"><div class="event-card-top top-summer"></div><div class="event-card-body"><div class="event-meta"><span class="season-tag tag-summer">Summer Solstice</span><span class="event-city">Brandon</span></div><h3>Summer Solstice Gathering — Brandon</h3><p>Celebrating the summer solstice with community, fire, and traditional ceremonies &amp; history along Brandon Riverbank.</p><div class="event-footer"><span class="event-date">June 2027 · Date TBD</span></div></div></div>
     </div>
+    </div>
 
-    <h2>Fall Equinox — 2027</h2>
+    <div class="season-block">
+    <div class="season-head head-fall">
+      <span class="season-glyph" aria-hidden="true">&#9672;</span>
+      <div><h2>Fall Equinox</h2><p>Fall 2027 · Harvest, thanksgiving &amp; teaching</p></div>
+    </div>
     <div class="events-grid">
       <div class="event-card" data-city="winnipeg" data-season="fall"><div class="event-card-top top-fall"></div><div class="event-card-body"><div class="event-meta"><span class="season-tag tag-fall">Fall Equinox</span><span class="event-city">Winnipeg</span></div><h3>Fall Equinox Gathering — Winnipeg</h3><p>A gathering to honour the fall equinox with land-based teachings, community feast, and knowledge keeper presentations.</p><div class="event-footer"><span class="event-date">Fall 2027 · Date TBD</span></div></div></div>
       <div class="event-card" data-city="brandon" data-season="fall"><div class="event-card-top top-fall"></div><div class="event-card-body"><div class="event-meta"><span class="season-tag tag-fall">Fall Equinox</span><span class="event-city">Brandon</span></div><h3>Fall Equinox Gathering — Brandon</h3><p>Honouring the fall equinox with land-based teachings and reflection along the Brandon Riverbank.</p><div class="event-footer"><span class="event-date">Fall 2027 · Date TBD</span></div></div></div>
+    </div>
+    </div>
+
+    <div class="season-block">
+    <div class="season-head head-winter">
+      <span class="season-glyph" aria-hidden="true">&#9681;</span>
+      <div><h2>Winter Solstice</h2><p>December 2027 · Ceremony &amp; reflection on the longest night</p></div>
+    </div>
+    <div class="events-grid">
+      <div class="event-card" data-city="winnipeg" data-season="winter"><div class="event-card-top top-winter"></div><div class="event-card-body"><div class="event-meta"><span class="season-tag tag-winter">Winter Solstice</span><span class="event-city">Winnipeg</span></div><h3>Winter Solstice Ceremony — Winnipeg</h3><p>A sacred gathering on the longest night — ceremony, full moon and star teachings, and community reflection in Winnipeg.</p><div class="event-footer"><span class="event-date">December 2027 · Date TBD</span></div></div></div>
+      <div class="event-card" data-city="brandon" data-season="winter"><div class="event-card-top top-winter"></div><div class="event-card-body"><div class="event-meta"><span class="season-tag tag-winter">Winter Solstice</span><span class="event-city">Brandon</span></div><h3>Winter Solstice Ceremony — Brandon</h3><p>Ceremony and reflection on the longest night — a sacred gathering for community members in the winter landscape of Brandon.</p><div class="event-footer"><span class="event-date">December 2027 · Date TBD</span></div></div></div>
+    </div>
     </div>
     <div class="no-events" id="no-events">No events match this filter. <a href="#" onclick="resetFilter();return false;" style="color:var(--brown-dark);">View all events.</a></div>
 
     <div class="info-box" style="margin-top:32px;">
       <p><strong>Dates to be confirmed.</strong> All gatherings are planned in partnership with community members and knowledge keepers, so dates are shared once they are set. Questions? <a href="contact.html" style="color:var(--brown-dark);">Get in touch</a>.</p>
     </div>
+   </div>
   </section>
 
   <div class="partners-bar">
@@ -130,7 +156,7 @@
   </footer>
 
   <script>
-    function filterEvents(filter,btn){document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');const cards=document.querySelectorAll('.event-card');let visible=0;cards.forEach(card=>{const show=filter==='all'||card.dataset.city===filter||card.dataset.season===filter;card.style.display=show?'block':'none';if(show)visible++;});document.getElementById('no-events').style.display=visible===0?'block':'none';}
+    function filterEvents(filter,btn){document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');const cards=document.querySelectorAll('.event-card');let visible=0;cards.forEach(card=>{const show=filter==='all'||card.dataset.city===filter||card.dataset.season===filter;card.style.display=show?'block':'none';if(show)visible++;});document.querySelectorAll('.season-block').forEach(b=>{b.style.display=[...b.querySelectorAll('.event-card')].some(c=>c.style.display!=='none')?'':'none';});document.getElementById('no-events').style.display=visible===0?'block':'none';}
     function resetFilter(){filterEvents('all',document.querySelector('.filter-btn'));}
   </script>
 </body>
