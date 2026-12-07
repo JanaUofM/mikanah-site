@@ -39,7 +39,9 @@ mikanah-site/          ← repo root
       winnipeg-sept-drums-closeup.jpg        ← Winnipeg Sept 2026 — hand drums close-up (updates.html only, not in carousel)
       winnipeg-sept-medicinewheel-circle.jpg ← Winnipeg Sept 2026 — cropped from Boldness's 2-photo slide, medicine wheel drum circle
       winnipeg-sept-firepit-circle.jpg       ← Winnipeg Sept 2026 — cropped from Boldness's 2-photo slide, fire pit drum circle
-      brandon-oct3-poster.jpg   ← Poster for the Oct 3, 2026 Brandon gathering (still linked from its events.html card)
+      brandon-oct3-poster.jpg   ← Poster for the Oct 3, 2026 Brandon gathering (unused now that the event is over)
+      brandon-oct3-canoes.jpg   ← Brandon Oct 3 2026 — voyageur canoes on the river (updates.html recap)
+      brandon-oct3-dock.jpg     ← Brandon Oct 3 2026 — boarding a canoe at the dock (updates.html recap)
       carousel-winnipeg.jpg     ← UNUSED — old placeholder, not referenced in index.html
       carousel-assiniboine.jpg  ← UNUSED — old placeholder, not referenced in index.html
 ```
@@ -142,7 +144,9 @@ Submissions email to `jslaght@chrim.ca`. Configured in Netlify dashboard → For
 
 **Nav and footer labels are action-style** on every page: Join a Gathering (events.html), Meet the Team (team.html), Read Our Updates (updates.html), Get in Touch (contact.html). The files/URLs keep their old names.
 
-**Mission stats are hardcoded** (index.html): 5 gatherings held since Feb 2026 (Brandon Feb, Brandon Jun, Winnipeg Jul, Winnipeg Sep, Brandon Oct 3), 2 cities, "240+ participants at our first two gatherings" (200+ students Feb + 40+ youth and parents June; the only attendance figures we have), 6 partners. Update these as gatherings happen and as attendance totals for the other events become known.
+**Mission stats are hardcoded** (index.html): 5 gatherings held since Feb 2026 (Brandon Feb, Brandon Jun, Winnipeg Jul 6, Winnipeg Sep 2, Brandon Oct 3), 2 cities, "350+ people counted at four of five gatherings" (from the core team's Nov 2026 update deck: 200+ students Feb, 40+ youth and parents June, ~20 Sep, ~100 Oct; the July Winnipeg gathering, 12 to 15 people, wasn't in the count), 6 partners. Update these as gatherings happen.
+
+The core team's deck (`mikanah_2026-update_v3.pptx`, in the project folder) also holds internal dot-polling results and trail intercept survey findings. Those are **not** published on the site: they're preliminary and were shared as a "core team update", so get the team's OK before putting any research findings on the site.
 
 ### Carousel Slides (index.html)
 - Slide 1: brandon-event-1.png — Brandon Feb 2026 (collage of ~16 photos; uses the blur-backdrop treatment, not cover-cropped)
@@ -160,7 +164,7 @@ Rolling 4-season window (see the `update-events` skill), 2 cities per section �
 
 The "Dates to be confirmed" info box sits **below** the event grids, not above — moved there Sept 2026. Its copy deliberately doesn't promise notifications.
 
-A confirmed upcoming event's card can get the "coming soon" highlight treatment (`.event-card-soon` + `.tag-soon`, gold outline/badge) and a "View Poster →" link in place of the (now-removed) notify button, if a poster exists. See the Brandon Oct 3, 2026 card for the pattern. Move that city's card to the front of its season section when this applies.
+A confirmed upcoming event's card can get the "coming soon" highlight treatment (`.event-card-soon` + `.tag-soon`, gold outline/badge) and a "View Poster →" link in place of the (now-removed) notify button, if a poster exists. The Brandon Oct 3, 2026 card used this pattern; see git history (Oct to Nov 2026) for the markup. Move that city's card to the front of its season section when this applies.
 
 ### Team Page (team.html) — Section Order
 1. Principal Investigators (Jon McGavock, Jaimy Fischer)
@@ -184,8 +188,7 @@ Blog-style. Most recent post is `class="post-card featured"`. When adding a new 
 - [x] Add Winnipeg Summer Solstice event recap to updates.html — done (July 6 and Sept 2, 2026 Winnipeg gatherings added)
 - [ ] Add team member photos to team.html when available
 - [ ] Confirm and update event dates on events.html as they are scheduled
-- [ ] Replace the "240+ participants" stat with a real total once attendance is known for the Winnipeg (Jul 6, Sep 2) and Brandon Oct 3 gatherings
-- [ ] Open question: the Brandon Oct 3, 2026 card is still in the Fall section of events.html even though the event has passed (Winnipeg Fall is still "Date TBD"); decide whether to remove it, and add an Oct 3 recap to updates.html
+- [x] Dec 2026: rotated events.html (Fall 2026 removed since both the Sept 2 Winnipeg and Oct 3 Brandon gatherings happened; Fall 2027 added at the bottom), added the Oct 3 Brandon recap to updates.html, and updated the homepage stat to "350+ people counted" from the team's update deck.
 - [ ] Not done yet, from the Dec 2026 site review: social-share (Open Graph) tags on every page, a search description on updates.html and contact.html, team member photos, a short "our story / what Mikanah means" (needs the team's own words), and a mobile pass
 - [ ] Add talking circle / findings posts to updates.html as research progresses
 - [ ] The Brandon Spring Event post in updates.html has a stray "Featured" tag pill even though its card isn't the featured one — likely leftover from before it was demoted. Cosmetic only.
