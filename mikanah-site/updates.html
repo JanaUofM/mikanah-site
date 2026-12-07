@@ -34,8 +34,6 @@
     .sidebar-link { display: block; font-size: 13px; color: var(--brown-dark); text-decoration: none; padding: 9px 0; border-bottom: 1px solid var(--cream-mid); line-height: 1.4; transition: color 0.2s; }
     .sidebar-link:last-child { border-bottom: none; }
     .sidebar-link:hover { color: var(--red); }
-    .newsletter-form input[type="email"] { width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 3px; font-family: 'Lato', sans-serif; font-size: 13px; color: var(--brown-dark); background: var(--cream-light); margin-bottom: 10px; }
-    .newsletter-note { font-size: 12px; color: var(--text-muted); margin-bottom: 12px; line-height: 1.5; }
     .lightbox { display: none; position: fixed; inset: 0; background: rgba(26,18,10,0.92); z-index: 300; align-items: center; justify-content: center; padding: 24px; }
     .lightbox.open { display: flex; }
     .lightbox img { max-width: 100%; max-height: 90vh; border-radius: 4px; }
@@ -57,10 +55,10 @@
     </button>
     <ul class="nav-links">
       <li><a href="index.html">Home</a></li>
-      <li><a href="events.html">Events</a></li>
-      <li><a href="team.html">Research Team</a></li>
-      <li><a href="updates.html" class="active">Updates &amp; Findings</a></li>
-      <li><a href="contact.html">Contact</a></li>
+      <li><a href="events.html">Join a Gathering</a></li>
+      <li><a href="team.html">Meet the Team</a></li>
+      <li><a href="updates.html" class="active">Read Our Updates</a></li>
+      <li><a href="contact.html">Get in Touch</a></li>
     </ul>
   </nav>
   <div class="sacred-strip"><span class="s-white"></span><span class="s-yellow"></span><span class="s-red"></span><span class="s-black"></span></div>
@@ -82,7 +80,7 @@
           <p>Mikanah Gatherings create space for community to gather, learn, share, and strengthen connections with one another. These gatherings are grounded in the belief that communities already hold the knowledge, strengths, and relationships needed to support collective wellbeing and create community-led pathways to wellness.</p>
           <p>A special thank you to Jeremy, Nathan, and his sons for sharing their gifts through drumming and singing, and to Dr. Jon McGavock and the University of Manitoba for their continued partnership. Miigwech to everyone who gathered with us, shared, listened, and contributed to the afternoon!</p>
           <div class="photo-grid" style="margin-top:16px;">
-            <img src="images/winnipeg-sept-drums-closeup.png" alt="Hand drums ready for the circle at the Winnipeg end-of-summer Mikanah Gathering" style="grid-column: span 2;">
+            <img src="images/winnipeg-sept-drums-closeup.jpg" alt="Hand drums ready for the circle at the Winnipeg end-of-summer Mikanah Gathering" style="grid-column: span 2;">
           </div>
           <div class="post-footer"><span class="post-date">September 2, 2026</span></div>
         </div>
@@ -149,7 +147,7 @@
         <div class="post-card-body">
           <div class="post-tags"><span class="post-tag tag-research">Research Update</span></div>
           <h3>Mikanah Gatherings: Project Launch</h3>
-          <p>In February 2026, the Mikanah Gatherings team came together to officially launch the project. We finalized our survey questions and confirmed plans to host gatherings in all three cities — Winnipeg, Brandon, and Selkirk.</p>
+          <p>In February 2026, the Mikanah Gatherings team came together to officially launch the project. We finalized our survey questions and confirmed plans to host gatherings in Winnipeg and Brandon.</p>
           <p>Mikanah Gatherings brings Indigenous communities together through land-based activities tied to the four seasons. Our events are free, family-friendly, and held outdoors on local trails and green spaces. Each gathering includes teachings, activities, and time to connect with the land and each other.</p>
           <p>We are excited to get started and look forward to seeing our communities come together throughout 2026!</p>
           <div class="post-footer"><span class="post-date">February 17, 2026</span></div>
@@ -164,21 +162,12 @@
         <a href="#" class="sidebar-link">Community Stories</a>
         <a href="#" class="sidebar-link">Event Recaps</a>
         <a href="#" class="sidebar-link">Findings &amp; Reports</a>
-        <a href="#" class="sidebar-link">Newsletters</a>
       </div>
       <div class="sidebar-widget">
         <h4>Related Projects</h4>
         <a href="https://www.urbantrailsresearch.ca/general-8" target="_blank" class="sidebar-link">ESCALATE</a>
         <a href="https://www.urbantrailsresearch.ca/general-8-2" target="_blank" class="sidebar-link">CATCH</a>
         <a href="https://www.urbantrailsresearch.ca/general-8-1" target="_blank" class="sidebar-link">New PATHS</a>
-      </div>
-      <div class="sidebar-widget">
-        <h4>Stay Informed</h4>
-        <p class="newsletter-note">Sign up to receive updates from the Mikanah Gatherings team.</p>
-        <form class="newsletter-form" onsubmit="handleSignup(event)">
-          <input type="email" placeholder="your@email.com" required>
-          <button type="submit" class="btn-primary" style="width:100%;font-size:11px;padding:11px;">Subscribe</button>
-        </form>
       </div>
       <div class="sidebar-widget">
         <h4>Contact</h4>
@@ -204,12 +193,11 @@
       <a href="https://umanitoba.ca/" target="_blank" class="partner-pill">University of Manitoba</a>
       <a href="https://www.winnipegboldness.ca/" target="_blank" class="partner-pill">Winnipeg Boldness Project</a>
       <a href="https://riverbank.mb.ca/" target="_blank" class="partner-pill">Brandon Riverbank</a>
-      <a href="https://www.myselkirk.ca/" target="_blank" class="partner-pill">City of Selkirk</a>
     </div>
   </div>
   <footer class="site-footer">
     <div class="footer-logo">Mikanah <span>Gatherings</span></div>
-    <ul class="footer-links"><li><a href="events.html">Events</a></li><li><a href="team.html">Team</a></li><li><a href="updates.html">Updates</a></li><li><a href="contact.html">Contact</a></li></ul>
+    <ul class="footer-links"><li><a href="events.html">Join a Gathering</a></li><li><a href="team.html">Meet the Team</a></li><li><a href="updates.html">Read Our Updates</a></li><li><a href="contact.html">Get in Touch</a></li></ul>
     <div class="footer-note">Part of the Urban Trails Research Program &nbsp;·&nbsp; <a href="https://www.urbantrailsresearch.ca" style="color:#6a5040;">urbantrailsresearch.ca</a></div>
   </footer>
 
@@ -220,8 +208,6 @@
     function closeLightbox(){document.getElementById('lightbox').classList.remove('open');document.body.style.overflow='';}
     function closeLightboxOnOverlay(e){if(e.target===document.getElementById('lightbox'))closeLightbox();}
     function changePhoto(dir){current=(current+dir+photos.length)%photos.length;document.getElementById('lightbox-img').src=photos[current];}
-    document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLightbox();if(e.key==='ArrowLeft')changePhoto(-1);if(e.key==='ArrowRight')changePhoto(1);});
-    function handleSignup(e){e.preventDefault();const btn=e.target.querySelector('button');btn.textContent='Subscribed!';btn.style.background='#3d1f0a';btn.disabled=true;}
-  </script>
+    document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLightbox();if(e.key==='ArrowLeft')changePhoto(-1);if(e.key==='ArrowRight')changePhoto(1);});  </script>
 </body>
 </html>

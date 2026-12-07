@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Mikanah Gatherings — Where Paths Meet</title>
-  <meta name="description" content="Mikanah Gatherings are culturally grounded, urban land-based events for Indigenous communities across Manitoba — held in Winnipeg, Brandon, and Selkirk.">
+  <meta name="description" content="Mikanah Gatherings are culturally grounded, urban land-based events for Indigenous communities across Manitoba — held in Winnipeg and Brandon.">
   <link rel="stylesheet" href="style.css">
   <style>
     /* ---- HERO — full-width map background ---- */
@@ -20,7 +20,7 @@
       justify-content: flex-start;
       /* map-bg.jpg (2880x1987) is anchored to the top (see .hero-map-bg), so any
          crop from "cover" only ever eats into the bottom of the image, which is
-         empty map with no markers. The 3 city markers sit at roughly 13%/35%/59%
+         empty map with no markers. The 2 city markers sit at roughly 35% and 59%
          down the image; this floor guarantees at least the top 70% (to the lowest
          marker plus buffer) always stays visible. Only engages on very wide
          viewports where content alone is shorter than that; normal content height
@@ -289,6 +289,46 @@
       pointer-events: none;
     }
 
+    /* ---- WAYS IN ---- */
+    .ways { padding: 64px 48px; background: var(--cream); }
+    .ways-head { margin-bottom: 28px; }
+    .ways-head h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 30px;
+      font-weight: 400;
+      color: var(--brown-dark);
+      line-height: 1.3;
+      margin-top: 8px;
+    }
+    .ways-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+    .way-card {
+      display: flex;
+      flex-direction: column;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-top: 5px solid var(--gold);
+      border-radius: 4px;
+      padding: 26px 24px 22px;
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .way-red { border-top-color: var(--red); }
+    .way-black { border-top-color: var(--near-black); }
+    .way-brown { border-top-color: var(--brown-dark); }
+    .way-card:hover { transform: translateY(-3px); box-shadow: 0 10px 28px rgba(61,31,10,0.12); }
+    .way-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 21px;
+      font-weight: 400;
+      color: var(--brown-dark);
+      margin-bottom: 10px;
+      line-height: 1.3;
+    }
+    .way-card p { font-size: 14px; line-height: 1.7; color: var(--text-body); margin-bottom: 20px; flex: 1; }
+    .way-action { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 700; color: var(--brown-dark); }
+    .way-card:hover .way-action { color: var(--red); }
+    .way-card:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+
     /* ---- MISSION ---- */
     .mission {
       display: grid;
@@ -439,6 +479,8 @@
 
     /* ---- RESPONSIVE ---- */
     @media (max-width: 900px) {
+      .ways { padding: 48px 20px; }
+      .ways-grid { grid-template-columns: repeat(2, 1fr); }
       .mission { grid-template-columns: 1fr; }
       .seasons { grid-template-columns: repeat(2, 1fr); }
       .about-teaser { grid-template-columns: 1fr; gap: 24px; padding: 48px 20px; }
@@ -454,6 +496,7 @@
     @media (max-width: 600px) {
       .hero { padding: 24px 20px 14px; min-height: auto; }
       .hero h1 { font-size: 30px; }
+      .ways-grid { grid-template-columns: 1fr; }
       .seasons { grid-template-columns: repeat(2, 1fr); }
       .stats { grid-template-columns: 1fr 1fr; }
       .map-markers { flex-direction: column; gap: 16px; }
@@ -474,10 +517,10 @@
     </button>
     <ul class="nav-links">
       <li><a href="index.html" class="active">Home</a></li>
-      <li><a href="events.html">Events</a></li>
-      <li><a href="team.html">Research Team</a></li>
-      <li><a href="updates.html">Updates &amp; Findings</a></li>
-      <li><a href="contact.html">Contact</a></li>
+      <li><a href="events.html">Join a Gathering</a></li>
+      <li><a href="team.html">Meet the Team</a></li>
+      <li><a href="updates.html">Read Our Updates</a></li>
+      <li><a href="contact.html">Get in Touch</a></li>
     </ul>
   </nav>
   <div class="sacred-strip">
@@ -494,8 +537,8 @@
       <h1>Where Paths Meet for Ceremony, Teachings &amp; Community</h1>
       <p class="hero-tagline">Culturally grounded, urban land-based gatherings for Indigenous communities across Manitoba</p>
       <div class="hero-ctas">
-        <a href="events.html" class="btn-primary">View Upcoming Events</a>
-        <a href="updates.html" class="btn-outline">Research &amp; Updates</a>
+        <a href="events.html" class="btn-primary">Join a Gathering</a>
+        <a href="updates.html" class="btn-outline">Read Our Updates</a>
       </div>
     </div>
   </section>
@@ -510,11 +553,6 @@
     <div class="map-marker">
       <div class="marker-pin"><div class="marker-pin-inner"></div></div>
       <span class="marker-city">Brandon</span>
-    </div>
-    <div class="marker-divider"></div>
-    <div class="map-marker">
-      <div class="marker-pin"><div class="marker-pin-inner"></div></div>
-      <span class="marker-city">Selkirk</span>
     </div>
   </div>
 
@@ -565,8 +603,8 @@
       </div>
 
       <div class="carousel-slide">
-        <div class="carousel-slide-img-blur" style="background-image: url('images/winnipeg-sept-drumcircle-group.png');"></div>
-        <div class="carousel-slide-img-contain" style="background-image: url('images/winnipeg-sept-drumcircle-group.png');"></div>
+        <div class="carousel-slide-img-blur" style="background-image: url('images/winnipeg-sept-drumcircle-group.jpg');"></div>
+        <div class="carousel-slide-img-contain" style="background-image: url('images/winnipeg-sept-drumcircle-group.jpg');"></div>
         <div class="carousel-slide-overlay"></div>
         <div class="carousel-caption">
           <div class="carousel-tag">Winnipeg · September 2026</div>
@@ -598,6 +636,36 @@
     <div class="carousel-controls" id="carouselDots"></div>
   </div>
 
+  <!-- WAYS IN — action cards, one per main page -->
+  <section class="ways">
+    <div class="ways-head">
+      <div class="section-label">Ways In</div>
+      <h2>Where would you like to start?</h2>
+    </div>
+    <div class="ways-grid">
+      <a href="events.html" class="way-card way-gold">
+        <h3>Join a Gathering</h3>
+        <p>See upcoming gatherings in Winnipeg and Brandon. Families, youth, and community members are welcome.</p>
+        <span class="way-action">See the gatherings &rarr;</span>
+      </a>
+      <a href="team.html" class="way-card way-red">
+        <h3>Meet the Team</h3>
+        <p>Meet the Knowledge Keepers, researchers, and community partners behind Mikanah Gatherings.</p>
+        <span class="way-action">Meet the team &rarr;</span>
+      </a>
+      <a href="updates.html" class="way-card way-black">
+        <h3>Read Our Updates</h3>
+        <p>Read recaps and see photos from past gatherings, along with news from the research.</p>
+        <span class="way-action">Read the updates &rarr;</span>
+      </a>
+      <a href="contact.html" class="way-card way-brown">
+        <h3>Get in Touch</h3>
+        <p>Have a question, or want to work with us? We would love to hear from you.</p>
+        <span class="way-action">Send a message &rarr;</span>
+      </a>
+    </div>
+  </section>
+
   <!-- MISSION -->
   <section class="mission">
     <div class="mission-text">
@@ -605,25 +673,25 @@
       <div class="section-label">Our Mission</div>
       <h2>Empowering Indigenous communities through land-based connection</h2>
       <p>Mikanah Gatherings are a series of annual events rooted in the belief that urban green spaces can be sites of ceremony, healing, and belonging. We bring together knowledge keepers, youth, families, and community members to walk, learn, and gather on the land together.</p>
-      <p>Beginning in 2026, gatherings will be held in Winnipeg, Brandon, and Selkirk — honouring each of the four sacred seasons.</p>
+      <p>Since 2026, gatherings have been held in Winnipeg and Brandon, honouring each of the four sacred seasons.</p>
     </div>
     <div class="mission-dark">
       <p>Our gatherings are grounded in Indigenous ways of knowing and are part of a broader research initiative examining how urban trails and green spaces support the health and self-determination of Indigenous peoples.</p>
       <div class="stats">
         <div class="stat-block">
-          <div class="stat-number">12</div>
-          <div class="stat-label">Annual gatherings<br>across all cities</div>
+          <div class="stat-number">5</div>
+          <div class="stat-label">Gatherings held<br>since February 2026</div>
         </div>
         <div class="stat-block">
-          <div class="stat-number">3</div>
-          <div class="stat-label">Cities across<br>Manitoba</div>
+          <div class="stat-number">2</div>
+          <div class="stat-label">Cities:<br>Winnipeg and Brandon</div>
         </div>
         <div class="stat-block">
-          <div class="stat-number">2026</div>
-          <div class="stat-label">Inaugural<br>gathering year</div>
+          <div class="stat-number">240+</div>
+          <div class="stat-label">Participants at our<br>first two gatherings</div>
         </div>
         <div class="stat-block">
-          <div class="stat-number">7</div>
+          <div class="stat-number">6</div>
           <div class="stat-label">Research &amp;<br>community partners</div>
         </div>
       </div>
@@ -675,11 +743,11 @@
   <section class="cta-band">
     <div>
       <h2>Join Us at a Gathering</h2>
-      <p>Stay informed about upcoming gatherings, or get in touch with the research team.</p>
+      <p>Find upcoming gatherings in Winnipeg and Brandon, or get in touch with the research team.</p>
     </div>
     <div style="display:flex; gap:12px; flex-wrap:wrap;">
-      <a href="events.html" class="btn-primary">See All Events</a>
-      <a href="contact.html" class="btn-outline">Contact Us</a>
+      <a href="events.html" class="btn-primary">See Upcoming Gatherings</a>
+      <a href="contact.html" class="btn-outline">Get in Touch</a>
     </div>
   </section>
 
@@ -693,7 +761,6 @@
       <a href="https://umanitoba.ca/" target="_blank" class="partner-pill">University of Manitoba</a>
       <a href="https://www.winnipegboldness.ca/" target="_blank" class="partner-pill">Winnipeg Boldness Project</a>
       <a href="https://riverbank.mb.ca/" target="_blank" class="partner-pill">Brandon Riverbank</a>
-      <a href="https://www.myselkirk.ca/" target="_blank" class="partner-pill">City of Selkirk</a>
     </div>
   </div>
 
@@ -701,10 +768,10 @@
   <footer class="site-footer">
     <div class="footer-logo">Mikanah <span>Gatherings</span></div>
     <ul class="footer-links">
-      <li><a href="events.html">Events</a></li>
-      <li><a href="team.html">Team</a></li>
-      <li><a href="updates.html">Updates</a></li>
-      <li><a href="contact.html">Contact</a></li>
+      <li><a href="events.html">Join a Gathering</a></li>
+      <li><a href="team.html">Meet the Team</a></li>
+      <li><a href="updates.html">Read Our Updates</a></li>
+      <li><a href="contact.html">Get in Touch</a></li>
     </ul>
     <div class="footer-note">
       Part of the Urban Trails Research Program &nbsp;·&nbsp;

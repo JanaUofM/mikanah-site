@@ -7,7 +7,7 @@ description: Rotate mikanah-site/events.html - remove gathering seasons that hav
 
 `events.html` always shows exactly 4 season sections (Winter, Spring, Summer, Fall - whichever 4 are next in the rolling calendar). This skill keeps that window current.
 
-**City cards per section:** as of Sept 2026 this is 2 (Winnipeg, Brandon) - Selkirk is on hold pending partnership confirmation and is represented by a single info-box near the top of the page instead of per-season cards (see CLAUDE.md's Events section). Check the actual file for the current city count rather than assuming a fixed number; it may go back to 3 once Selkirk resumes.
+**City cards per section:** 2 (Winnipeg, Brandon). Selkirk was removed from the site entirely in Dec 2026 and should not be added back unless the owner says so (see CLAUDE.md). Check the actual file for the current card count rather than assuming a fixed number.
 
 ## 1. Read the current state
 

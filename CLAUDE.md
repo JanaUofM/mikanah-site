@@ -6,7 +6,9 @@
 
 ## Project Overview
 
-**mikanah.ca** is the public website for Mikanah Gatherings — a CIHR-funded, community-engaged research project run by the Urban Trails Research Program at the University of Manitoba / CHRIM. The project hosts seasonal land-based events for Indigenous communities in Winnipeg, Brandon, and Selkirk, Manitoba.
+**mikanah.ca** is the public website for Mikanah Gatherings — a CIHR-funded, community-engaged research project run by the Urban Trails Research Program at the University of Manitoba / CHRIM. The project hosts seasonal land-based events for Indigenous communities in Winnipeg and Brandon, Manitoba.
+
+**Selkirk was removed from the site entirely in Dec 2026** (the Selkirk partnership didn't go ahead): events, partner pill, map marker (retouched out of map-bg.jpg), stats, copy. Don't re-add it unless the owner says the partnership is back.
 
 The site serves two purposes: public event information and research dissemination.
 
@@ -33,15 +35,16 @@ mikanah-site/          ← repo root
       brandon-june-opening.jpg  ← Brandon June 2026 — opening/amphitheatre
       brandon-june-tipi.jpg     ← Brandon June 2026 — tipi teaching
       brandon-june-drum.jpg     ← Brandon June 2026 — drum teaching
-      winnipeg-sept-drumcircle-group.png     ← Winnipeg Sept 2026 — group drum circle (has Boldness logo baked into image; carousel uses the blur-backdrop treatment)
-      winnipeg-sept-drums-closeup.png        ← Winnipeg Sept 2026 — hand drums close-up (updates.html only, not in carousel)
-      winnipeg-sept-circle-wide.png          ← Winnipeg Sept 2026 — wide shot, unused (portrait crop was too tall for the carousel)
+      winnipeg-sept-drumcircle-group.jpg     ← Winnipeg Sept 2026 — group drum circle (has Boldness logo baked into image; carousel uses the blur-backdrop treatment)
+      winnipeg-sept-drums-closeup.jpg        ← Winnipeg Sept 2026 — hand drums close-up (updates.html only, not in carousel)
       winnipeg-sept-medicinewheel-circle.jpg ← Winnipeg Sept 2026 — cropped from Boldness's 2-photo slide, medicine wheel drum circle
       winnipeg-sept-firepit-circle.jpg       ← Winnipeg Sept 2026 — cropped from Boldness's 2-photo slide, fire pit drum circle
+      brandon-oct3-poster.jpg   ← Poster for the Oct 3, 2026 Brandon gathering (still linked from its events.html card)
       carousel-winnipeg.jpg     ← UNUSED — old placeholder, not referenced in index.html
       carousel-assiniboine.jpg  ← UNUSED — old placeholder, not referenced in index.html
-      carousel-selkirk.jpg      ← UNUSED — old placeholder, not referenced in index.html
 ```
+
+Images are kept small on purpose (whole images folder ~5MB after a Dec 2026 compression pass; the Winnipeg photos came in as ~3MB PNGs). When adding photos, resize to about 1400px wide max and save as JPEG (quality ~80) before committing. Logo is an 800x1035 PNG with deliberate transparent padding; don't crop it (the hero layout depends on it).
 
 **IMPORTANT:** Files live at `mikanah-site/mikanah-site/` — the repo has a nested folder. Netlify base directory is set to `mikanah-site`.
 
@@ -117,7 +120,7 @@ One form is active — **do not remove the hidden detection div**:
 
 Submissions email to `jslaght@chrim.ca`. Configured in Netlify dashboard → Forms → Notifications.
 
-(The "Get Notified" event-notify form/modal on events.html was removed Sept 2026 — the site owner didn't want it. Don't re-add it.)
+(The "Get Notified" event-notify form/modal on events.html was removed Sept 2026, and the non-functional newsletter "Subscribe" box on updates.html was removed Dec 2026. The site owner doesn't want sign-up / subscribe / notify features for now. Don't re-add them, and avoid copy that promises notifications.)
 
 ---
 
@@ -126,22 +129,27 @@ Submissions email to `jslaght@chrim.ca`. Configured in Netlify dashboard → For
 ### Homepage (index.html) — Section Order
 1. Nav + sacred colour strip
 2. Hero — map background (Red River Settlement map), logo, tagline, CTAs
-3. Map markers strip — Winnipeg / Brandon / Selkirk (city names only, no subtitle text)
+3. Map markers strip — Winnipeg / Brandon (city names only, no subtitle text)
 4. Métis sash — real textile photo at 65px height, 0.55 opacity
 5. Carousel — 7 slides auto-advancing every 4.5s
-6. Mission section — split grid (text left, dark panel with stats right)
-7. Four seasons strip
-8. About the project
-9. CTA band
-10. Partners bar (all 7 partners, clickable links)
-11. Footer
+6. "Ways In" — 4 action cards (Join a Gathering / Meet the Team / Read Our Updates / Get in Touch), one per main page
+7. Mission section — split grid (text left, dark panel with stats right)
+8. Four seasons strip
+9. About the project
+10. CTA band (generic "Join Us at a Gathering" unless an upcoming gathering is confirmed; see the HTML comment there)
+11. Partners bar (6 partners, clickable links)
+12. Footer
+
+**Nav and footer labels are action-style** on every page: Join a Gathering (events.html), Meet the Team (team.html), Read Our Updates (updates.html), Get in Touch (contact.html). The files/URLs keep their old names.
+
+**Mission stats are hardcoded** (index.html): 5 gatherings held since Feb 2026 (Brandon Feb, Brandon Jun, Winnipeg Jul, Winnipeg Sep, Brandon Oct 3), 2 cities, "240+ participants at our first two gatherings" (200+ students Feb + 40+ youth and parents June; the only attendance figures we have), 6 partners. Update these as gatherings happen and as attendance totals for the other events become known.
 
 ### Carousel Slides (index.html)
 - Slide 1: brandon-event-1.png — Brandon Feb 2026 (collage of ~16 photos; uses the blur-backdrop treatment, not cover-cropped)
 - Slide 2: brandon-june-opening.jpg — Brandon June 2026 (with caption)
 - Slide 3: brandon-june-tipi.jpg — Brandon June 2026 (with caption)
 - Slide 4: brandon-june-drum.jpg — Brandon June 2026 (with caption)
-- Slide 5: winnipeg-sept-drumcircle-group.png — Winnipeg Sept 2026 (portrait photo; uses the blur-backdrop treatment)
+- Slide 5: winnipeg-sept-drumcircle-group.jpg — Winnipeg Sept 2026 (portrait photo; uses the blur-backdrop treatment)
 - Slide 6: winnipeg-sept-medicinewheel-circle.jpg — Winnipeg Sept 2026 (with caption)
 - Slide 7: winnipeg-sept-firepit-circle.jpg — Winnipeg Sept 2026 (with caption)
 
@@ -150,11 +158,9 @@ Two carousel image treatments exist in the CSS (see `.carousel-slide-img` vs `.c
 ### Events (events.html)
 Rolling 4-season window (see the `update-events` skill), 2 cities per section — Winnipeg and Brandon. Each with city/season filter tags. No "Get Notified" / email-capture feature — removed Sept 2026, the site owner didn't want it. Don't re-add it.
 
-The info boxes ("Dates to be confirmed" and "Selkirk gatherings coming soon") sit **below** the event grids, not above — moved there Sept 2026.
+The "Dates to be confirmed" info box sits **below** the event grids, not above — moved there Sept 2026. Its copy deliberately doesn't promise notifications.
 
 A confirmed upcoming event's card can get the "coming soon" highlight treatment (`.event-card-soon` + `.tag-soon`, gold outline/badge) and a "View Poster →" link in place of the (now-removed) notify button, if a poster exists. See the Brandon Oct 3, 2026 card for the pattern. Move that city's card to the front of its season section when this applies.
-
-**Selkirk is on hold** (as of Sept 2026) — partnership still being confirmed. Represented as a single "Selkirk gatherings coming soon" info-box instead of per-season event cards, and the Selkirk filter button is removed from the filter bar. When the Selkirk partnership is confirmed, remove that info-box and add Selkirk event cards back into each season section (see git history before Sept 2026 for the card markup pattern).
 
 ### Team Page (team.html) — Section Order
 1. Principal Investigators (Jon McGavock, Jaimy Fischer)
@@ -169,17 +175,18 @@ Blog-style. Most recent post is `class="post-card featured"`. When adding a new 
 
 ## Known Issues — Do Not Attempt to Fix
 
-- **Map graininess:** The hero map (map-bg.jpg) is somewhat soft. This is a source image limitation. Further processing makes it worse. Accept as-is.
+- **Map graininess:** The hero map (map-bg.jpg) is somewhat soft. This is a source image limitation. Further processing makes it worse. Accept as-is. (The team chose this map, so keep it in the hero. The only edit made was blending the Selkirk pin out of the top right, Dec 2026.)
 
 ---
 
 ## Outstanding To-Do
 
-- [ ] Replace remaining placeholder-era gaps with real Selkirk event photos (Winnipeg photos added Sept 2026)
 - [x] Add Winnipeg Summer Solstice event recap to updates.html — done (July 6 and Sept 2, 2026 Winnipeg gatherings added)
 - [ ] Add team member photos to team.html when available
 - [ ] Confirm and update event dates on events.html as they are scheduled
-- [ ] Add Selkirk community partner team members when confirmed
+- [ ] Replace the "240+ participants" stat with a real total once attendance is known for the Winnipeg (Jul 6, Sep 2) and Brandon Oct 3 gatherings
+- [ ] Open question: the Brandon Oct 3, 2026 card is still in the Fall section of events.html even though the event has passed (Winnipeg Fall is still "Date TBD"); decide whether to remove it, and add an Oct 3 recap to updates.html
+- [ ] Not done yet, from the Dec 2026 site review: social-share (Open Graph) tags on every page, a search description on updates.html and contact.html, team member photos, a short "our story / what Mikanah means" (needs the team's own words), and a mobile pass
 - [ ] Add talking circle / findings posts to updates.html as research progresses
 - [ ] The Brandon Spring Event post in updates.html has a stray "Featured" tag pill even though its card isn't the featured one — likely leftover from before it was demoted. Cosmetic only.
 - [x] Removed the Brandon Oct 3, 2026 poster from the homepage CTA band and the "Coming Soon" highlight from its events.html card (Nov 2026). CTA band is back to generic "Join Us at a Gathering" copy until the next gathering is confirmed.
